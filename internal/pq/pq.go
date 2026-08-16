@@ -19,7 +19,9 @@ func (q Queue) Swap(i, j int) {
 }
 
 func (q *Queue) Push(x any) {
+	n := len(*q)
 	item := x.(*Item)
+	item.Index = n
 	*q = append(*q, item)
 }
 
@@ -36,6 +38,9 @@ func (q *Queue) Pop() any {
 // New returns an initialized priority queue.
 func New(items ...*Item) *Queue {
 	q := Queue(items)
+	for i := range q {
+		q[i].Index = i
+	}
 	heap.Init(&q)
 	return &q
 }
