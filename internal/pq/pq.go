@@ -21,6 +21,11 @@ func (q Queue) Swap(i, j int) {
 func (q *Queue) Push(x any) {
 	item := x.(*Item)
 	*q = append(*q, item)
+	// heap.Push appends then sifts up via Swap. When the new item is already
+	// ordered relative to its parent, up() never calls Swap, so the item's
+	// Index would otherwise be left unset. Seed it here; later Swaps (up/down)
+	// keep it correct via Swap's index bookkeeping.
+	item.Index = len(*q) - 1
 }
 
 func (q *Queue) Pop() any {
